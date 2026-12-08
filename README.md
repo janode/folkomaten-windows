@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/janode/folkomaten-windows/releases"><img alt="Release" src="https://img.shields.io/github/v/release/janode/folkomaten-windows?sort=semver"></a>
+  <a href="https://github.com/microsoft/winget-pkgs/tree/master/manifests/j/JanOdegard/Folkomaten"><img alt="winget" src="https://img.shields.io/winget/v/JanOdegard.Folkomaten?label=winget"></a>
   <a href="https://github.com/janode/folkomaten-windows/actions/workflows/ci.yml"><img alt="Tester" src="https://img.shields.io/github/actions/workflow/status/janode/folkomaten-windows/ci.yml?branch=main&label=tester"></a>
   <a href="https://github.com/janode/folkomaten-windows"><img alt="Status" src="https://img.shields.io/badge/status-active-brightgreen"></a>
   <a href="https://www.microsoft.com/windows"><img alt="Windows" src="https://img.shields.io/badge/Windows-10%2B-0078D4"></a>
@@ -34,6 +35,16 @@ Dette er en Windows-utgave av [Folkomaten](https://github.com/olefredrik/Folkoma
 ## Installasjon
 
 Krever Windows 10 eller 11 (x64).
+
+### Med winget
+
+```powershell
+winget install JanOdegard.Folkomaten
+```
+
+Start appen med `folkomaten` fra en terminal (eller Win+R). Oppdater med `winget upgrade JanOdegard.Folkomaten`.
+
+### Manuelt
 
 Last ned `Folkomaten-win-x64.exe` fra [siste release](https://github.com/janode/folkomaten-windows/releases/latest), legg den et fast sted og start den. Har du [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) installert, kan du ta den lille `Folkomaten-win-x64-lite.exe` i stedet.
 
@@ -107,7 +118,7 @@ dotnet test --project tests/Folkomaten.Tests/Folkomaten.Tests.csproj
 
 Innstillinger (favoritter, sist brukte fil, hurtigtast) ligger i `%APPDATA%\Folkomaten\settings.json`.
 
-En ny versjon lages ved å tagge: `git tag v1.2.3 && git push origin v1.2.3`. GitHub Actions bygger exe-filene og legger dem på en release.
+En ny versjon lages ved å tagge: `git tag v1.2.3 && git push origin v1.2.3`. GitHub Actions bygger exe-filene, legger dem på en release og sender den nye versjonen til winget.
 
 ## Lisens
 
